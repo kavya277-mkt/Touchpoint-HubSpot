@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" spellcheck="false" translate="no" data-mode="READ_MODE">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="nonce" content="CSRF_NONCE">
+<title>Touchpoint • HubSpot edition</title>
+<link rel="stylesheet" href="/style.css">
+<header><div class="row wrap">
+<strong class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 30Q6 18 18 18T30 6"/><circle cx="6" cy="29" r="4"/><circle cx="18" cy="18" r="4"/><circle cx="30" cy="6" r="4"/></svg>Touchpoint</strong>
+<span class="chip">HubSpot edition</span><span id="state" class="push" role="status">Local only</span>
+<button id="demo">Synthetic demo</button><button id="clear">Stop &amp; clear</button></div></header>
+<main class="wrap">
+<div class="row"><div><small>CONTACT EVENTS &nbsp; / &nbsp; DEAL CREATION</small>
+<h1>What happened before the deal?</h1></div><button class="push primary" id="export" disabled>↓ Aggregate report</button></div>
+<p><strong>Current association snapshot.</strong> Link dates are unknown. Contacts added later can count retrospectively, and removed contacts are absent. Only events strictly before deal creation qualify. Credit is non-causal.</p>
+<details id="connection"><summary>Read settings &amp; access</summary>
+<p id="mode"></p>
+<div class="row"><label>Created from (UTC)<input id="from" type="date"></label><label>Through (inclusive)<input id="to" type="date"></label>
+<label>Fetch lookback · days<input id="fetchDays" type="number" min="1" max="90" value="30"></label></div>
+<p>Maximum 31 creation days. This requests deal dates, amounts, currency, contact links and recorded contact event occurrences with visit source and UTM campaign. No names, URLs or emails requested. A new read replaces the current view.</p>
+<div id="gate" hidden>
+<label>Temporary access token<input autocomplete="new-password" type="password" id="secret" maxlength="2048"></label>
+<label class="row"><input id="consent" type="checkbox">I am authorized to read this account and have checked the scopes and dates.</label>
+<button id="read" class="primary">Read HubSpot once</button></div>
+</details>
+<p id="message" role="alert"></p>
+<div id="view" hidden>
+<div class="row"><h2 id="range"></h2><label class="push">Lookback days<input id="days" type="number" min="1"></label></div>
+<div class="stats" id="stats"></div>
+<div class="columns">
+<section><div class="row"><h2>Channel credit</h2><select id="metric" class="push" aria-label="Credit measure"><option>Deal count</option><option>Deal value</option></select></div>
+<div class="row"><label class="a">Model A<select id="a"></select></label><label class="b">Model B<select id="b"></select></label></div>
+<div id="chart"></div><p id="note"></p>
+<details><summary>How the models work</summary>
+<p>First and last give all credit to one recorded touch and ignore the rest. Linear shares evenly, favoring repeated interactions. Time decay halves weight every seven days, favoring recent activity. U-shaped gives 40% to each end and shares 20% inside, potentially understating middle touches. One or two touches split equally under U-shaped.</p>
+<p>All weights normalize within each eligible deal. A deal without a selected observation receives no allocation. Value uses current deal amount, never booked revenue. Missing or mixed currency prevents comparable totals.</p></details></section>
+<section><h2>Event coverage</h2>
+<p>Only returned event types are selectable. A catalog listing or empty result cannot prove coverage. Select only events relevant to your analysis.</p>
+<div id="types"></div>
+<p>Page views default on. Other types, including sequence activity, are unverified unless observed. Marketing email opens, clicks and bounces are outside this API.</p>
+<hr><h2>Channel mapping</h2>
+<p>Map exact visit sources to your own labels. Blank keeps the recorded source. Missing source or UTM stays unknown. Event type never supplies a channel.</p>
+<div id="mapping"></div><button id="apply">Apply mapping</button></section></div>
+<details open><summary>Coverage &amp; exclusions</summary><div id="coverage"></div>
+<p>Coverage of actual behavior is unknown. Tracking gaps, late events, identity resolution and permissions can all affect results. No anonymous activity or missing interactions are reconstructed.</p></details>
+<details><summary>Deal paths &amp; allocation audit</summary>
+<p>Deal and contact numbers are temporary local labels. Each row shows the selected occurrences, UTC time, recorded fields and shares. Each deal uses its own window. A shared contact’s event may appear in several deals. Repeated event IDs count once per deal. Equal times sort by occurrence ID.</p><div id="paths"></div></details>
+</div>
+</main><footer class="wrap">Built by Kavya Pandey-Tiwari · Single-user loopback · No automatic sync</footer>
+<script src="/model.js"></script><script src="/app.js"></script>
+</html>
